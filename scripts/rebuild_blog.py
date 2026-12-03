@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild blog/index.html and the blog entries in sitemap.xml from whatever
+"""Rebuild blog/index.html and the split sitemaps (via build_sitemaps.py) from whatever
 post folders currently exist under blog/. Run after publishing a batch."""
 import io, os, re, json, html, glob, datetime
 
@@ -86,15 +86,11 @@ def main():
                r'\1', s)
     io.open(idx, 'w', encoding='utf-8').write(s)
 
-    sm = os.path.join(ROOT, 'sitemap.xml')
-    x = io.open(sm, encoding='utf-8').read()
-    x = re.sub(r'\n?\s*<url><loc>https://plumbersboyntonbeach\.com/blog/[^<]+/</loc>.*?</url>', '', x)
-    entries = ''.join(
-        f'\n  <url><loc>https://plumbersboyntonbeach.com/blog/{p["slug"]}/</loc>'
-        f'<lastmod>{p["date"]}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>'
-        for p in posts)
-    x = x.replace('</urlset>', entries + '\n</urlset>')
-    io.open(sm, 'w', encoding='utf-8').write(x)
+    # sitemaps are split into pages and posts; regenerate all three files
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import build_sitemaps
+    build_sitemaps.main()
     print(f'blog index and sitemap rebuilt for {len(posts)} posts')
     return posts
 

@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://plumbersboyntonbeach.com/sitemap.xml
+Sitemap: https://plumbersboyntonbeach.com/sitemap-pages.xml
+Sitemap: https://plumbersboyntonbeach.com/sitemap-posts.xml
